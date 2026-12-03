@@ -1,0 +1,160 @@
+import { Link } from 'react-router-dom'
+import { EMPRESA, waLink } from '../data.js'
+import * as I from '../icons.jsx'
+
+export function SecHead({ eyebrow, titulo, resalte, texto, center, dark }) {
+  return (
+    <div className={`sec-head rv${center ? ' center' : ''}${dark ? ' dark' : ''}`}>
+      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+      <h2>{titulo} {resalte && <em>{resalte}</em>}</h2>
+      <div className="rule" />
+      {texto && <p>{texto}</p>}
+    </div>
+  )
+}
+
+export function PageHero({ eyebrow, titulo, texto, img = '/img/obra.jpg' }) {
+  return (
+    <section className="phero" style={{ backgroundImage: `url(${img})` }}>
+      <div className="wrap">
+        <span className="eyebrow">{eyebrow}</span>
+        <h1>{titulo}</h1>
+        {texto && <p>{texto}</p>}
+      </div>
+    </section>
+  )
+}
+
+export function ContactBar() {
+  return (
+    <div className="cbar">
+      <div className="wrap">
+        <div className="citems">
+          <div className="ci">
+            <span className="cic"><I.Truck /></span>
+            <div><b>Envíos rápidos y seguros</b><small>a todo Chile</small></div>
+          </div>
+          <a className="ci" href={`tel:${EMPRESA.telefonoLink}`}>
+            <span className="cic"><I.Phone /></span>
+            <div><b>Catemu · Atención directa</b><small>{EMPRESA.telefono}</small></div>
+          </a>
+          <a className="ci" href={`mailto:${EMPRESA.email}`}>
+            <span className="cic"><I.Mail /></span>
+            <div><b>Escríbenos</b><small>{EMPRESA.email}</small></div>
+          </a>
+        </div>
+        <div className="cacts">
+          <a className="btn wa" href={waLink()} target="_blank" rel="noopener noreferrer"><I.WhatsApp /> Escríbenos ahora</a>
+          <a className="btn outline dark" href={`tel:${EMPRESA.telefonoLink}`}><I.Phone /> Llamar</a>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export function CtaBand() {
+  return (
+    <div className="cta">
+      <div className="wrap">
+        <div>
+          <h2>¿Listo para construir con SIP?</h2>
+          <p>Cotiza sin costo y recibe el asesoramiento de un ejecutivo</p>
+        </div>
+        <Link className="btn ghost" to="/contacto">Solicitar cotización <I.Arrow /></Link>
+      </div>
+    </div>
+  )
+}
+
+export function Marquee() {
+  const items = ['Paneles SIP', 'Despacho a todo Chile', 'Aislación térmica', 'Montaje rápido', 'OSB + EPS', 'Valle Construcciones']
+  const fila = <span>{items.map((t) => <i key={t}>{t}</i>)}</span>
+  return (
+    <div className="mq-wrap" aria-hidden="true">
+      <div className="marquee"><div className="mtrack">{fila}{fila}</div></div>
+    </div>
+  )
+}
+
+export function PanelCard({ p }) {
+  return (
+    <Link to={`/paneles#${p.id}`} className="pcard rv">
+      <div className="top">
+        <img className="ph" src={p.img} alt={p.nombre} loading="lazy" />
+        <span className="tag">{p.tag}</span>
+      </div>
+      <div className="bd">
+        <h3>{p.nombre}</h3>
+        <p>{p.corto}</p>
+        <span className="more">Ver detalle <I.Arrow /></span>
+      </div>
+    </Link>
+  )
+}
+
+const CASA_SVG = {
+  clasica: (
+    <>
+      <rect width="400" height="200" fill="#3a3a3a" /><path d="M0 150h400v50H0z" fill="#2e2e2e" />
+      <path d="M90 150V95l110-55 110 55v55z" fill="#4a4a4a" />
+      <path d="M70 95l130-62 130 62" fill="none" stroke="var(--red-l)" strokeWidth="4" />
+      <rect x="130" y="110" width="30" height="40" fill="#1f1f1f" /><rect x="240" y="110" width="30" height="30" fill="#6a6a6a" /><rect x="185" y="118" width="34" height="32" fill="#1f1f1f" />
+    </>
+  ),
+  mediterranea: (
+    <>
+      <rect width="400" height="200" fill="#333" /><path d="M0 155h400v45H0z" fill="#282828" />
+      <rect x="80" y="70" width="240" height="85" fill="#484848" /><path d="M80 70h240l-20-20H100z" fill="#5a5a5a" />
+      <rect x="110" y="90" width="40" height="40" fill="#1f1f1f" /><rect x="250" y="90" width="40" height="40" fill="#1f1f1f" /><rect x="185" y="105" width="34" height="50" fill="#111" />
+      <path d="M80 155V70" stroke="var(--red-l)" strokeWidth="4" />
+    </>
+  ),
+  tiny: (
+    <>
+      <rect width="400" height="200" fill="#363636" /><path d="M0 158h400v42H0z" fill="#2a2a2a" />
+      <path d="M120 158V92l80-46 80 46v66z" fill="#474747" />
+      <path d="M120 92l80-48 80 48" fill="none" stroke="var(--red-l)" strokeWidth="4" />
+      <rect x="150" y="112" width="26" height="46" fill="#161616" /><rect x="224" y="112" width="26" height="30" fill="#6a6a6a" />
+    </>
+  ),
+}
+
+export function CasaCard({ c, children }) {
+  return (
+    <div className="hcard rv">
+      <div className="top">
+        <svg className="sc" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{CASA_SVG[c.variante]}</svg>
+        <span className="m2">{c.m2}</span>
+      </div>
+      <div className="bd">
+        <h3>{c.nombre}</h3>
+        <p>{c.desc}</p>
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export function Anatomia() {
+  return (
+    <section className="build">
+      <div className="wrap">
+        <SecHead center eyebrow="Así se arma" titulo="Anatomía de un" resalte="panel SIP"
+          texto="Dos tableros estructurales de OSB y un núcleo aislante de EPS unidos en una sola pieza: estructura y aislación trabajando juntas." />
+        <div className="bgrid">
+          <div className="panel3d rv" aria-hidden="true">
+            <div className="layer l-top"><span className="ltag">OSB exterior</span></div>
+            <div className="layer l-core"><span className="ltag">Núcleo aislante EPS</span></div>
+            <div className="layer l-bot"><span className="ltag">OSB interior</span></div>
+          </div>
+          <ol className="steps rv">
+            <li><span className="n">1</span><h3>Diseño y despiece</h3><p>Definimos los paneles según los planos de tu proyecto para optimizar cada corte.</p></li>
+            <li><span className="n">2</span><h3>Fabricación del panel</h3><p>Prensamos las caras de OSB al núcleo de EPS para obtener una pieza rígida y liviana.</p></li>
+            <li><span className="n">3</span><h3>Despacho a tu obra</h3><p>Enviamos los paneles de forma rápida y segura a todo Chile, listos para instalar.</p></li>
+            <li><span className="n">4</span><h3>Montaje en seco</h3><p>Se arman en obra sin húmedos, acortando los plazos frente a la construcción tradicional.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  )
+}
