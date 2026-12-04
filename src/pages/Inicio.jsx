@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { CASAS, PANELES } from '../data.js'
 import { useTitle } from '../hooks.js'
-import { CasaCard, ContactBar, CtaBand, Marquee, Ubicacion, PanelCard, SecHead } from '../components/Bloques.jsx'
+import { CasaCard, ContactBar, Marquee, Ubicacion, PanelCard, SecHead } from '../components/Bloques.jsx'
 import * as I from '../icons.jsx'
 
 const SLIDES = [
@@ -139,7 +139,6 @@ export default function Inicio() {
 
 
       <Ubicacion />
-      <CtaBand />
     </>
   )
 }
