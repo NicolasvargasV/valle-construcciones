@@ -49,7 +49,7 @@ export const PANELES = [
 ]
 
 export const CASAS = [
-  { nombre: 'Casa Clásica', m2: 'Desde 48 m²', desc: 'Vivienda de uno o dos pisos con distribución flexible. El modelo más solicitado.', variante: 'clasica' },
-  { nombre: 'Casa Mediterránea', m2: 'Desde 72 m²', desc: 'Líneas rectas y amplios ventanales. Diseño contemporáneo de gran luminosidad.', variante: 'mediterranea' },
-  { nombre: 'Tiny House', m2: 'Desde 30 m²', desc: 'Vivienda compacta y eficiente, ideal como primera casa, refugio u oficina.', variante: 'tiny' },
+  { nombre: 'Casa Clásica', m2: 'Desde 48 m²', desc: 'Vivienda de uno o dos pisos con distribución flexible. El modelo más solicitado.', variante: 'clasica', img: '/img/modelo-clasica.webp', alt: 'Casa SIP con revestimiento café y techo inclinado' },
+  { nombre: 'Casa Mediterránea', m2: 'Desde 72 m²', desc: 'Líneas rectas y amplios ventanales. Diseño contemporáneo de gran luminosidad.', variante: 'mediterranea', img: '/img/modelo-mediterranea.webp', alt: 'Casa SIP blanca de líneas rectas' },
+  { nombre: 'Tiny House', m2: 'Desde 30 m²', desc: 'Vivienda compacta y eficiente, ideal como primera casa, refugio u oficina.', variante: 'tiny', img: '/img/modelo-tiny.webp', alt: 'Casa SIP compacta con revestimiento gris oscuro' },
 ]

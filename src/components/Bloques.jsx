@@ -123,7 +123,9 @@ export function CasaCard({ c, children }) {
   return (
     <div className="hcard rv">
       <div className="top">
-        <svg className="sc" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{CASA_SVG[c.variante]}</svg>
+        {c.img
+          ? <img className="sc" src={c.img} alt={c.alt || c.nombre} loading="lazy" decoding="async" width="900" height="640" />
+          : <svg className="sc" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{CASA_SVG[c.variante]}</svg>}
         <span className="m2">{c.m2}</span>
       </div>
       <div className="bd">
