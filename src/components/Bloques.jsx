@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { EMPRESA, FABRICA, mapaEmbed, mapaRuta, mapaVer, waLink, wazeRuta } from '../data.js'
+import { EMPRESA, FABRICA, mapaEmbed, mapaRuta, waLink, wazeRuta } from '../data.js'
 import * as I from '../icons.jsx'
 
 export function SecHead({ eyebrow, titulo, resalte, texto, center, dark }) {
@@ -163,45 +163,47 @@ export function Anatomia() {
 
 export function Ubicacion() {
   const datos = [
-    { ic: <I.Pin />, t: 'Dirección', v: FABRICA.direccion.join(', ') },
-    { ic: <I.Clock />, t: 'Horario', v: FABRICA.horario.join(' · ') },
-    { ic: <I.Phone />, t: 'Teléfono', v: FABRICA.telefono, href: `tel:${FABRICA.telefonoLink}` },
+    { ic: <I.Pin />, t: 'Dirección', v: FABRICA.direccion },
+    { ic: <I.Clock />, t: 'Horario', v: FABRICA.horario },
+    { ic: <I.Phone />, t: 'Teléfono', v: [FABRICA.telefono], href: `tel:${FABRICA.telefonoLink}` },
   ]
   return (
     <section className="ubic">
       <div className="wrap">
-        <SecHead center dark eyebrow="Visítanos" titulo="Nuestra" resalte="fábrica"
+        <SecHead center eyebrow="Visítanos" titulo="Nuestra" resalte="fábrica"
           texto="Fabricamos nuestros paneles SIP en Chagres, Catemu. Ven a conocerlos y a cotizar tu proyecto en persona." />
 
-        <div className="ubic-top rv">
-          <div className="ubic-foto">
+        <div className="ubic-marco rv">
+          <figure className="ubic-foto">
             <img src={FABRICA.foto} alt="Fábrica de paneles SIP de Valle Construcciones en Chagres, Catemu" loading="lazy" />
-            <div className="ubic-badge"><b>{FABRICA.titulo}</b><small>{FABRICA.lugar}</small></div>
+            <figcaption><b>{FABRICA.titulo}</b><span>{FABRICA.lugar}</span></figcaption>
+          </figure>
+
+          <div className="ubic-info">
+            <ul>
+              {datos.map((d) => {
+                const Tag = d.href ? 'a' : 'div'
+                return (
+                  <li key={d.t}>
+                    <Tag className="ubic-fila" href={d.href}>
+                      <span className="ic">{d.ic}</span>
+                      <span>
+                        <small>{d.t}</small>
+                        {d.v.map((l) => <span className="v" key={l}>{l}</span>)}
+                      </span>
+                    </Tag>
+                  </li>
+                )
+              })}
+            </ul>
+            <div className="ubic-acciones">
+              <a className="ubic-btn lleno" href={mapaRuta()} target="_blank" rel="noopener noreferrer">Cómo llegar con Google Maps <I.Arrow /></a>
+              <a className="ubic-btn" href={wazeRuta()} target="_blank" rel="noopener noreferrer">Abrir en Waze <I.Arrow /></a>
+            </div>
           </div>
+
           <div className="ubic-mapa">
             <iframe title="Mapa de la fábrica" src={mapaEmbed()} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            <a className="ubic-ampliar" href={mapaVer()} target="_blank" rel="noopener noreferrer">Ver mapa grande ↗</a>
-          </div>
-        </div>
-
-        <div className="ubic-datos">
-          {datos.map((d, n) => {
-            const Tag = d.href ? 'a' : 'div'
-            return (
-              <Tag className="ubic-dato rv" key={d.t} href={d.href}>
-                <span className="ic">{d.ic}</span>
-                <b>{d.t}</b>
-                <span className="v">{d.v}</span>
-              </Tag>
-            )
-          })}
-          <div className="ubic-go rv">
-            <span className="ic"><I.Truck /></span>
-            <b>Cómo llegar</b>
-            <div className="go-btns">
-              <a href={mapaRuta()} target="_blank" rel="noopener noreferrer"><I.Pin /> Google Maps</a>
-              <a href={wazeRuta()} target="_blank" rel="noopener noreferrer"><I.Arrow /> Waze</a>
-            </div>
           </div>
         </div>
       </div>
