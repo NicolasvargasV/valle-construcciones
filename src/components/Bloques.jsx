@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { EMPRESA, FABRICA, mapaEmbed, mapaRuta, waLink, wazeRuta } from '../data.js'
+import { EMPRESA, FABRICA, mapaEmbed, mapaRuta, mapaVer, waLink } from '../data.js'
 import * as I from '../icons.jsx'
 
 export function SecHead({ eyebrow, titulo, resalte, texto, center, dark }) {
@@ -173,39 +173,33 @@ export function Ubicacion() {
         <SecHead center eyebrow="Visítanos" titulo="Nuestra" resalte="fábrica"
           texto="Fabricamos nuestros paneles SIP en Chagres, Catemu. Ven a conocerlos y a cotizar tu proyecto en persona." />
 
-        <div className="ubic-marco rv">
+        <div className="ubic-top rv">
           <figure className="ubic-foto">
             <img src={FABRICA.foto} alt="Fábrica de paneles SIP de Valle Construcciones en Chagres, Catemu" loading="lazy" />
             <figcaption><b>{FABRICA.titulo}</b><span>{FABRICA.lugar}</span></figcaption>
           </figure>
 
-          <div className="ubic-info">
-            <ul>
-              {datos.map((d) => {
-                const Tag = d.href ? 'a' : 'div'
-                return (
-                  <li key={d.t}>
-                    <Tag className="ubic-fila" href={d.href}>
-                      <span className="ic">{d.ic}</span>
-                      <span>
-                        <small>{d.t}</small>
-                        {d.v.map((l) => <span className="v" key={l}>{l}</span>)}
-                      </span>
-                    </Tag>
-                  </li>
-                )
-              })}
-            </ul>
-            <div className="ubic-acciones">
-              <a className="ubic-btn lleno" href={mapaRuta()} target="_blank" rel="noopener noreferrer">Cómo llegar con Google Maps <I.Arrow /></a>
-              <a className="ubic-btn" href={wazeRuta()} target="_blank" rel="noopener noreferrer">Abrir en Waze <I.Arrow /></a>
-            </div>
-          </div>
-
           <div className="ubic-mapa">
             <iframe title="Mapa de la fábrica" src={mapaEmbed()} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <a className="ubic-ampliar" href={mapaVer()} target="_blank" rel="noopener noreferrer">Ampliar mapa <I.Arrow /></a>
           </div>
         </div>
+      </div>
+
+      <div className="ubic-franja">
+        {datos.map((d) => {
+          const Tag = d.href ? 'a' : 'div'
+          return (
+            <Tag className="ubic-dato" key={d.t} href={d.href}>
+              <span className="ic">{d.ic}</span>
+              <span>
+                <small>{d.t}</small>
+                {d.v.map((l) => <span className="v" key={l}>{l}</span>)}
+              </span>
+            </Tag>
+          )
+        })}
+        <a className="ubic-llegar" href={mapaRuta()} target="_blank" rel="noopener noreferrer">Cómo llegar <I.Arrow /></a>
       </div>
     </section>
   )
