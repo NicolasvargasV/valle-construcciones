@@ -135,7 +135,7 @@ export default function Inicio() {
         </div>
       </section>
 
-      <Marquee haciaGris />
+      <Marquee />
 
 
       <Ubicacion />
