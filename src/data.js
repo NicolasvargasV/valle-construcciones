@@ -1,9 +1,9 @@
 // Datos de la empresa: edita aquí teléfono, correo y textos que se repiten en el sitio.
 export const EMPRESA = {
   nombre: 'Valle Construcciones',
-  telefono: '+56 9 8200 8604',
-  telefonoLink: '+56982008604',
-  whatsapp: '56982008604',
+  telefono: '+56 9 4514 3268',
+  telefonoLink: '+56945143268',
+  whatsapp: '56945143268',
   email: 'contacto@cdcsuministros.cl',
   ciudad: 'Catemu, Chile',
   horario: 'Lunes a viernes · 9:00 a 18:00 hrs',

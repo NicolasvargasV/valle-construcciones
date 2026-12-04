@@ -129,6 +129,7 @@ export default function Layout() {
 
       <a className="wafloat" href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" title="Escríbenos por WhatsApp">
         <I.WhatsApp />
+        <span>WhatsApp<small>Cotiza ahora</small></span>
       </a>
     </>
   )

@@ -6,9 +6,9 @@ import { CasaCard, ContactBar, CtaBand, Marquee, PanelCard, SecHead } from '../c
 import * as I from '../icons.jsx'
 
 const SLIDES = [
-  { h: 'Permite todo tipo de diseño arquitectónico', l: ['Limpia y rápida instalación.', 'Eficiente desempeño en aislación térmica.'] },
-  { h: 'Estructura y aislación en una sola pieza', l: ['Muros y cubiertas que soportan y aíslan.', 'Obra en seco, limpia y veloz.'] },
-  { h: 'Tu casa SIP, lista para habitar', l: ['Modelos llave en mano.', 'Confort térmico todo el año.'] },
+  { h: 'Permite todo tipo de diseño arquitectónico', l: ['Limpia y rápida instalación.', 'Eficiente desempeño en aislación térmica.'], img: '/img/casa-negra.webp', sm: '/img/casa-negra-sm.webp', pos: 'center 50%', alt: 'Casa SIP terminada con revestimiento gris oscuro' },
+  { h: 'Estructura y aislación en una sola pieza', l: ['Muros y cubiertas que soportan y aíslan.', 'Obra en seco, limpia y veloz.'], img: '/img/hero.jpg', pos: 'center 48%', alt: 'Casa SIP de fachada negra en obra' },
+  { h: 'Tu casa SIP, lista para habitar', l: ['Modelos llave en mano.', 'Confort térmico todo el año.'], img: '/img/casa-blanca.webp', sm: '/img/casa-blanca-sm.webp', pos: 'center 35%', alt: 'Casa SIP blanca terminada' },
 ]
 
 export const VALORES = [
@@ -31,12 +31,26 @@ function Hero() {
 
   return (
     <section className="hero" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)}>
-      <div className="bg"><div className="ph" /></div>
+      <div className="bg">
+        {SLIDES.map((sl, n) => (
+          <img
+            key={sl.img}
+            className={n === i ? 'on' : ''}
+            src={sl.img}
+            srcSet={sl.sm ? `${sl.sm} 960w, ${sl.img} 1920w` : undefined}
+            sizes="100vw"
+            alt={n === i ? sl.alt : ''}
+            style={{ objectPosition: sl.pos }}
+            fetchPriority={n === 0 ? 'high' : 'low'}
+            decoding="async"
+          />
+        ))}
+      </div>
       <div className="wrap">
         <div className="slide" key={i}>
           <h1>{s.h}</h1>
           <div className="lead">{s.l.map((t) => <span key={t}>{t}</span>)}</div>
-          <Link className="btn ghost" to="/paneles">Ver paneles <I.Arrow /></Link>
+          <Link className="btn ghost" to="/casas">Ver casas <I.Arrow /></Link>
         </div>
       </div>
       <div className="arrows">
