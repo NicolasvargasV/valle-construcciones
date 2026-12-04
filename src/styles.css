@@ -376,7 +376,8 @@ section{padding:84px 0}
 .ubic-ampliar svg{width:15px;height:15px;transform:rotate(-45deg)}
 .ubic-ampliar:hover{background:var(--red);color:#fff}
 .ubic-franja{position:relative;display:grid;grid-template-columns:repeat(3,1fr) minmax(220px,.85fr);background:var(--charcoal);color:#fff}
-.ubic-franja::after{content:"";position:absolute;left:0;right:0;bottom:-30px;height:4px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 24px,transparent 24px 40px);z-index:2;pointer-events:none}
+.ubic-franja::after{content:"";position:absolute;left:50%;bottom:-36px;width:min(1152px,calc(100% - 48px));transform:translateX(-50%);height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35) 15%,rgba(255,255,255,.35) calc(50% - 22px),transparent calc(50% - 22px),transparent calc(50% + 22px),rgba(255,255,255,.35) calc(50% + 22px),rgba(255,255,255,.35) 85%,transparent);z-index:2;pointer-events:none}
+.ubic-franja::before{content:"";position:absolute;left:50%;bottom:-40px;width:9px;height:9px;transform:translateX(-50%) rotate(45deg);background:var(--red);z-index:3;pointer-events:none}
 .ubic-dato{display:flex;align-items:flex-start;gap:20px;padding:30px clamp(20px,2.6vw,40px);border-right:1px solid rgba(255,255,255,.1)}
 .ubic-dato .ic{width:48px;height:48px;flex:none;display:grid;place-items:center;background:var(--char-2);color:var(--red-l);transition:background .35s,color .35s}
 .ubic-dato .ic svg{width:21px;height:21px}
