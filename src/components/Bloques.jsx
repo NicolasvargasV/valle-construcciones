@@ -66,11 +66,11 @@ export function CtaBand() {
   )
 }
 
-export function Marquee() {
+export function Marquee({ haciaGris = false }) {
   const items = ['Paneles SIP', 'Despacho a todo Chile', 'Aislación térmica', 'Montaje rápido', 'OSB + EPS', 'Valle Construcciones']
   const fila = <span>{items.map((t) => <i key={t}>{t}</i>)}</span>
   return (
-    <div className="mq-wrap" aria-hidden="true">
+    <div className={`mq-wrap${haciaGris ? ' to-gray' : ''}`} aria-hidden="true">
       <div className="marquee"><div className="mtrack">{fila}{fila}</div></div>
     </div>
   )
@@ -162,32 +162,45 @@ export function Anatomia() {
 }
 
 export function Ubicacion() {
+  const datos = [
+    { ic: <I.Pin />, t: 'Dirección', v: FABRICA.direccion.join(', ') },
+    { ic: <I.Clock />, t: 'Horario', v: FABRICA.horario.join(' · ') },
+    { ic: <I.Phone />, t: 'Teléfono', v: FABRICA.telefono, href: `tel:${FABRICA.telefonoLink}` },
+  ]
   return (
     <section className="ubic">
       <div className="wrap">
-        <SecHead center eyebrow="Visítanos" titulo="Nuestra" resalte="fábrica"
+        <SecHead center dark eyebrow="Visítanos" titulo="Nuestra" resalte="fábrica"
           texto="Fabricamos nuestros paneles SIP en Chagres, Catemu. Ven a conocerlos y a cotizar tu proyecto en persona." />
-        <div className="ubic-card rv">
-          <div className="ubic-top">
-            <div className="ubic-foto">
-              <img src={FABRICA.foto} alt="Fábrica de paneles SIP de Valle Construcciones en Chagres, Catemu" loading="lazy" />
-              <div className="ubic-badge"><b>{FABRICA.titulo}</b><small>{FABRICA.lugar}</small></div>
-            </div>
-            <div className="ubic-mapa">
-              <iframe title="Mapa de la fábrica" src={mapaEmbed()} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-              <a className="ubic-ampliar" href={mapaVer()} target="_blank" rel="noopener noreferrer">Ampliar mapa ↗</a>
-            </div>
+
+        <div className="ubic-top rv">
+          <div className="ubic-foto">
+            <img src={FABRICA.foto} alt="Fábrica de paneles SIP de Valle Construcciones en Chagres, Catemu" loading="lazy" />
+            <div className="ubic-badge"><b>{FABRICA.titulo}</b><small>{FABRICA.lugar}</small></div>
           </div>
-          <div className="ubic-bar">
-            <div className="ubic-item"><span className="ic"><I.Pin /></span><div><b>Dirección</b><span>{FABRICA.direccion.join(', ')}</span></div></div>
-            <div className="ubic-item"><span className="ic"><I.Clock /></span><div><b>Horario</b><span>{FABRICA.horario.join(' · ')}</span></div></div>
-            <a className="ubic-item" href={`tel:${FABRICA.telefonoLink}`}><span className="ic"><I.Phone /></span><div><b>Teléfono</b><span>{FABRICA.telefono}</span></div></a>
-            <div className="ubic-go">
-              <b>Cómo llegar</b>
-              <div className="go-btns">
-                <a href={mapaRuta()} target="_blank" rel="noopener noreferrer"><I.Pin /> Google Maps</a>
-                <a href={wazeRuta()} target="_blank" rel="noopener noreferrer"><I.Arrow /> Waze</a>
-              </div>
+          <div className="ubic-mapa">
+            <iframe title="Mapa de la fábrica" src={mapaEmbed()} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <a className="ubic-ampliar" href={mapaVer()} target="_blank" rel="noopener noreferrer">Ver mapa grande ↗</a>
+          </div>
+        </div>
+
+        <div className="ubic-datos">
+          {datos.map((d, n) => {
+            const Tag = d.href ? 'a' : 'div'
+            return (
+              <Tag className="ubic-dato rv" key={d.t} href={d.href}>
+                <span className="ic">{d.ic}</span>
+                <b>{d.t}</b>
+                <span className="v">{d.v}</span>
+              </Tag>
+            )
+          })}
+          <div className="ubic-go rv">
+            <span className="ic"><I.Truck /></span>
+            <b>Cómo llegar</b>
+            <div className="go-btns">
+              <a href={mapaRuta()} target="_blank" rel="noopener noreferrer"><I.Pin /> Google Maps</a>
+              <a href={wazeRuta()} target="_blank" rel="noopener noreferrer"><I.Arrow /> Waze</a>
             </div>
           </div>
         </div>
