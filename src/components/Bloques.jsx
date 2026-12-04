@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { EMPRESA, waLink } from '../data.js'
+import { EMPRESA, FABRICA, mapaEmbed, mapaRuta, mapaVer, waLink, wazeRuta } from '../data.js'
 import * as I from '../icons.jsx'
 
 export function SecHead({ eyebrow, titulo, resalte, texto, center, dark }) {
@@ -155,6 +155,38 @@ export function Anatomia() {
             <li><span className="n">3</span><h3>Despacho a tu obra</h3><p>Enviamos los paneles de forma rápida y segura a todo Chile, listos para instalar.</p></li>
             <li><span className="n">4</span><h3>Montaje en seco</h3><p>Se arman en obra sin húmedos, acortando los plazos frente a la construcción tradicional.</p></li>
           </ol>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Ubicacion() {
+  return (
+    <section className="ubic" aria-labelledby="ubic-t">
+      <div className="wrap">
+        <div className="ubic-top">
+          <div className="ubic-foto rv">
+            <img src={FABRICA.foto} alt="Fábrica de paneles SIP de Valle Construcciones en Chagres, Catemu" loading="lazy" />
+            <div className="ubic-label"><h2 id="ubic-t">{FABRICA.titulo}</h2><small>{FABRICA.lugar}</small></div>
+          </div>
+          <div className="ubic-mapa rv">
+            <iframe title="Mapa de la fábrica" src={mapaEmbed()} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <a className="ubic-ampliar" href={mapaVer()} target="_blank" rel="noopener noreferrer">Ampliar mapa ↗</a>
+          </div>
+        </div>
+        <div className="ubic-bar rv">
+          <div className="ubic-item"><span className="ic"><I.Pin /></span><div><b>Dirección</b>{FABRICA.direccion.map((l) => <span key={l}>{l}</span>)}</div></div>
+          <div className="ubic-item"><span className="ic"><I.Clock /></span><div><b>Horario</b>{FABRICA.horario.map((l) => <span key={l}>{l}</span>)}</div></div>
+          <a className="ubic-item" href={`tel:${FABRICA.telefonoLink}`}><span className="ic"><I.Phone /></span><div><b>Teléfono</b><span>{FABRICA.telefono}</span></div></a>
+          <div className="ubic-go">
+            <a className="go-main" href={mapaRuta()} target="_blank" rel="noopener noreferrer">Cómo llegar <I.Arrow /></a>
+            <div className="go-alt">
+              <a href={mapaRuta()} target="_blank" rel="noopener noreferrer">Google Maps</a>
+              <span aria-hidden="true">·</span>
+              <a href={wazeRuta()} target="_blank" rel="noopener noreferrer">Waze</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

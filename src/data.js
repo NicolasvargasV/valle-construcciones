@@ -53,3 +53,25 @@ export const CASAS = [
   { nombre: 'Casa Mediterránea', m2: 'Desde 72 m²', desc: 'Líneas rectas y amplios ventanales. Diseño contemporáneo de gran luminosidad.', variante: 'mediterranea', img: '/img/modelo-mediterranea.webp', alt: 'Casa SIP blanca de líneas rectas' },
   { nombre: 'Casa Contemporánea', m2: 'Desde 30 m²', desc: 'Vivienda compacta y eficiente, ideal como primera casa, refugio u oficina.', variante: 'tiny', img: '/img/modelo-tiny.webp', alt: 'Casa SIP compacta con revestimiento gris oscuro' },
 ]
+
+// Fábrica: dirección, horario, teléfono y ubicación en el mapa.
+// Para fijar el punto exacto, cambia `mapa` por coordenadas, por ejemplo '-32.7712,-70.9615'.
+export const FABRICA = {
+  titulo: 'Fábrica',
+  lugar: 'Chagres · Catemu',
+  direccion: ['Camino Chagres – Catemu', 'Catemu, Valparaíso'],
+  horario: ['Lunes a viernes', '08:30 a 18:00 hrs'],
+  telefono: '+56 9 8846 2494',
+  telefonoLink: '+56988462494',
+  mapa: 'Camino Chagres, Catemu, Valparaíso, Chile',
+  foto: '/img/fabrica.webp',
+}
+
+const q = () => encodeURIComponent(FABRICA.mapa)
+export const mapaEmbed = () => `https://maps.google.com/maps?q=${q()}&z=14&output=embed`
+export const mapaVer = () => `https://www.google.com/maps/search/?api=1&query=${q()}`
+export const mapaRuta = () => `https://www.google.com/maps/dir/?api=1&destination=${q()}`
+export const wazeRuta = () =>
+  /^-?\d+(\.\d+)?,-?\d+(\.\d+)?$/.test(FABRICA.mapa.replace(/\s/g, ''))
+    ? `https://waze.com/ul?ll=${FABRICA.mapa.replace(/\s/g, '')}&navigate=yes`
+    : `https://waze.com/ul?q=${q()}&navigate=yes`

@@ -357,3 +357,41 @@ section{padding:84px 0}
   .prow .pbody{padding:24px 20px}
   .casas-tag span{display:none}
 }
+
+/* ubicación de la fábrica */
+.ubic{background:var(--smoke);padding:72px 0}
+.ubic-top{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.ubic-foto{position:relative;min-height:320px;overflow:hidden;background:#2a2a2a}
+.ubic-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ubic-label{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;padding:18px 24px}
+.ubic-label h2{font-size:clamp(1.8rem,3.4vw,2.4rem);font-weight:700;line-height:1}
+.ubic-label small{display:block;margin-top:6px;font-family:var(--f-head);text-transform:uppercase;letter-spacing:.14em;font-size:.72rem}
+.ubic-mapa{position:relative;min-height:320px;border:1px solid var(--line);background:#e8efe9}
+.ubic-mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ubic-ampliar{position:absolute;right:14px;top:14px;background:#fff;color:var(--ink);font-family:var(--f-head);text-transform:uppercase;letter-spacing:.1em;font-size:.74rem;font-weight:600;padding:10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.ubic-ampliar:hover{background:var(--ink);color:#fff}
+.ubic-bar{display:grid;grid-template-columns:repeat(3,1fr) 1.05fr;margin-top:26px;background:var(--charcoal);color:#fff}
+.ubic-item{display:flex;gap:16px;padding:24px 22px;border-right:1px solid rgba(255,255,255,.08)}
+.ubic-item .ic{width:44px;height:44px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--red-l)}
+.ubic-item .ic svg{width:21px;height:21px}
+.ubic-item b{display:block;font-family:var(--f-head);text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;color:#9a9a9a;font-weight:600;margin-bottom:4px}
+.ubic-item span:not(.ic){display:block;font-weight:500}
+a.ubic-item:hover span:not(.ic){color:var(--red-l)}
+.ubic-go{background:var(--red);display:flex;flex-direction:column;justify-content:center;align-items:stretch}
+.go-main{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;font-family:var(--f-head);text-transform:uppercase;letter-spacing:.14em;font-weight:600;font-size:1rem;padding:20px;transition:background .2s}
+.go-main:hover{background:var(--red-d)}
+.go-main svg{width:18px;height:18px}
+.go-alt{display:flex;justify-content:center;gap:10px;padding:0 0 14px;font-size:.82rem;opacity:.92}
+.go-alt a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:980px){
+  .ubic-top{grid-template-columns:1fr}
+  .ubic-bar{grid-template-columns:1fr 1fr}
+  .ubic-item:nth-child(2){border-right:0}
+}
+@media(max-width:620px){
+  .ubic{padding:56px 0}
+  .ubic-foto,.ubic-mapa{min-height:240px}
+  .ubic-ampliar{display:none}
+  .ubic-bar{grid-template-columns:1fr}
+  .ubic-item{border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}
+}

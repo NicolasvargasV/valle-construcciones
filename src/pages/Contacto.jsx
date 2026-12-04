@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { EMPRESA, waLink } from '../data.js'
 import { useTitle } from '../hooks.js'
-import { PageHero, SecHead } from '../components/Bloques.jsx'
+import { PageHero, SecHead, Ubicacion } from '../components/Bloques.jsx'
 import * as I from '../icons.jsx'
 
 const TIPOS = ['Paneles SIP', 'Casa llave en mano', 'Ampliación o segundo piso', 'Otro proyecto']
@@ -128,6 +128,8 @@ export default function Contacto() {
           </div>
         </div>
       </section>
+
+      <Ubicacion />
     </>
   )
 }
