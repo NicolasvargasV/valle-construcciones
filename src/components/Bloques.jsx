@@ -163,28 +163,31 @@ export function Anatomia() {
 
 export function Ubicacion() {
   return (
-    <section className="ubic" aria-labelledby="ubic-t">
+    <section className="ubic">
       <div className="wrap">
-        <div className="ubic-top">
-          <div className="ubic-foto rv">
-            <img src={FABRICA.foto} alt="Fábrica de paneles SIP de Valle Construcciones en Chagres, Catemu" loading="lazy" />
-            <div className="ubic-label"><h2 id="ubic-t">{FABRICA.titulo}</h2><small>{FABRICA.lugar}</small></div>
+        <SecHead center eyebrow="Visítanos" titulo="Nuestra" resalte="fábrica"
+          texto="Fabricamos nuestros paneles SIP en Chagres, Catemu. Ven a conocerlos y a cotizar tu proyecto en persona." />
+        <div className="ubic-card rv">
+          <div className="ubic-top">
+            <div className="ubic-foto">
+              <img src={FABRICA.foto} alt="Fábrica de paneles SIP de Valle Construcciones en Chagres, Catemu" loading="lazy" />
+              <div className="ubic-badge"><b>{FABRICA.titulo}</b><small>{FABRICA.lugar}</small></div>
+            </div>
+            <div className="ubic-mapa">
+              <iframe title="Mapa de la fábrica" src={mapaEmbed()} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <a className="ubic-ampliar" href={mapaVer()} target="_blank" rel="noopener noreferrer">Ampliar mapa ↗</a>
+            </div>
           </div>
-          <div className="ubic-mapa rv">
-            <iframe title="Mapa de la fábrica" src={mapaEmbed()} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            <a className="ubic-ampliar" href={mapaVer()} target="_blank" rel="noopener noreferrer">Ampliar mapa ↗</a>
-          </div>
-        </div>
-        <div className="ubic-bar rv">
-          <div className="ubic-item"><span className="ic"><I.Pin /></span><div><b>Dirección</b>{FABRICA.direccion.map((l) => <span key={l}>{l}</span>)}</div></div>
-          <div className="ubic-item"><span className="ic"><I.Clock /></span><div><b>Horario</b>{FABRICA.horario.map((l) => <span key={l}>{l}</span>)}</div></div>
-          <a className="ubic-item" href={`tel:${FABRICA.telefonoLink}`}><span className="ic"><I.Phone /></span><div><b>Teléfono</b><span>{FABRICA.telefono}</span></div></a>
-          <div className="ubic-go">
-            <a className="go-main" href={mapaRuta()} target="_blank" rel="noopener noreferrer">Cómo llegar <I.Arrow /></a>
-            <div className="go-alt">
-              <a href={mapaRuta()} target="_blank" rel="noopener noreferrer">Google Maps</a>
-              <span aria-hidden="true">·</span>
-              <a href={wazeRuta()} target="_blank" rel="noopener noreferrer">Waze</a>
+          <div className="ubic-bar">
+            <div className="ubic-item"><span className="ic"><I.Pin /></span><div><b>Dirección</b><span>{FABRICA.direccion.join(', ')}</span></div></div>
+            <div className="ubic-item"><span className="ic"><I.Clock /></span><div><b>Horario</b><span>{FABRICA.horario.join(' · ')}</span></div></div>
+            <a className="ubic-item" href={`tel:${FABRICA.telefonoLink}`}><span className="ic"><I.Phone /></span><div><b>Teléfono</b><span>{FABRICA.telefono}</span></div></a>
+            <div className="ubic-go">
+              <b>Cómo llegar</b>
+              <div className="go-btns">
+                <a href={mapaRuta()} target="_blank" rel="noopener noreferrer"><I.Pin /> Google Maps</a>
+                <a href={wazeRuta()} target="_blank" rel="noopener noreferrer"><I.Arrow /> Waze</a>
+              </div>
             </div>
           </div>
         </div>

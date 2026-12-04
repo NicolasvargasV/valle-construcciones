@@ -93,6 +93,15 @@ export default function Inicio() {
       <Hero />
       <ContactBar />
 
+      <section className="casas">
+        <div className="wrap">
+          <SecHead center dark eyebrow="Modelos" titulo="Casas con" resalte="paneles SIP"
+            texto="Viviendas llave en mano diseñadas y construidas con sistema SIP, listas para habitar." />
+          <div className="grid">{CASAS.map((c) => <CasaCard key={c.nombre} c={c} />)}</div>
+          <div className="center-cta rv"><Link className="btn" to="/casas">Ver modelos de casas</Link></div>
+        </div>
+      </section>
+
       <section className="about">
         <div className="wrap">
           <div className="grid">
@@ -128,14 +137,6 @@ export default function Inicio() {
 
       <Marquee />
 
-      <section className="casas">
-        <div className="wrap">
-          <SecHead center dark eyebrow="Modelos" titulo="Casas con" resalte="paneles SIP"
-            texto="Viviendas llave en mano diseñadas y construidas con sistema SIP, listas para habitar." />
-          <div className="grid">{CASAS.map((c) => <CasaCard key={c.nombre} c={c} />)}</div>
-          <div className="center-cta rv"><Link className="btn" to="/casas">Ver modelos de casas</Link></div>
-        </div>
-      </section>
 
       <Ubicacion />
       <CtaBand />
