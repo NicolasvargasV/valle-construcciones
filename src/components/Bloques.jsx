@@ -14,9 +14,12 @@ export function SecHead({ eyebrow, titulo, resalte, texto, center, dark }) {
   )
 }
 
-export function PageHero({ eyebrow, titulo, texto, img = '/img/obra.jpg', grande }) {
+// lado: la foto ocupa solo la mitad derecha (para fotos chicas que se verían borrosas a todo el ancho).
+export function PageHero({ eyebrow, titulo, texto, img = '/img/obra.jpg', grande, lado, pos }) {
+  const fondo = { backgroundImage: `url(${img})`, ...(pos && { backgroundPosition: pos }) }
   return (
-    <section className={`phero${grande ? ' grande' : ''}`} style={{ backgroundImage: `url(${img})` }}>
+    <section className={`phero${grande ? ' grande' : ''}${lado ? ' lado' : ''}`} style={lado ? undefined : fondo}>
+      {lado && <div className="phero-foto" style={fondo} />}
       <div className="wrap">
         <span className="eyebrow">{eyebrow}</span>
         <h1>{titulo}</h1>

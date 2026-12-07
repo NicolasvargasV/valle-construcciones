@@ -8,7 +8,7 @@ export default function Paneles() {
   useTitle('Paneles SIP')
   return (
     <>
-      <PageHero eyebrow="Línea de productos" titulo="Paneles SIP"
+      <PageHero grande lado img="/img/paneles-prensa.png" pos="center 60%" eyebrow="Línea de productos" titulo="Paneles SIP"
         texto="Paneles estructurales aislantes para muros, tabiques y cubiertas, con despacho a todo Chile." />
 
       <section className="pan">

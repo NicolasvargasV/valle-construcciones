@@ -106,6 +106,10 @@ h1,h2,h3,h4{font-family:var(--f-head);font-weight:600;line-height:1.05;margin:0;
 .phero.grande::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:var(--red);clip-path:polygon(0 calc(100% - 6px),100% 0,100% 6px,0 100%)}
 .phero.grande .wrap{width:100%}
 .phero.grande h1{font-size:clamp(2.6rem,7vw,5rem)}
+.phero.lado{background:#151413}
+.phero-foto{position:absolute;top:0;right:0;bottom:0;width:min(52%,760px);background:center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.phero.lado::before{background:linear-gradient(0deg,rgba(15,13,12,.5),transparent 40%);z-index:1}
+.phero.lado .wrap{z-index:2}
 
 /* contact bar */
 .cbar{background:var(--charcoal);border-top:3px solid var(--red);position:relative;overflow:hidden}
@@ -360,6 +364,7 @@ section{padding:84px 0}
   .phero{padding:64px 0 56px}
   .phero.grande{min-height:380px;padding:80px 0 110px;background-position:62% 58%;clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),0 100%)}
   .phero.grande::after{height:40px}
+  .phero-foto{width:100%;-webkit-mask-image:none;mask-image:none;opacity:.3}
   .cbar .citems{gap:18px}
   .cbar .cacts{width:100%}
   .cbar .cacts .btn{flex:1;justify-content:center}
