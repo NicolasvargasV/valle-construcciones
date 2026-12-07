@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EMPRESA, FABRICA, mapaEmbed, mapaRuta, mapaVer, waLink } from '../data.js'
 import * as I from '../icons.jsx'
@@ -13,9 +14,9 @@ export function SecHead({ eyebrow, titulo, resalte, texto, center, dark }) {
   )
 }
 
-export function PageHero({ eyebrow, titulo, texto, img = '/img/obra.jpg' }) {
+export function PageHero({ eyebrow, titulo, texto, img = '/img/obra.jpg', grande }) {
   return (
-    <section className="phero" style={{ backgroundImage: `url(${img})` }}>
+    <section className={`phero${grande ? ' grande' : ''}`} style={{ backgroundImage: `url(${img})` }}>
       <div className="wrap">
         <span className="eyebrow">{eyebrow}</span>
         <h1>{titulo}</h1>
@@ -34,10 +35,10 @@ export function ContactBar() {
             <span className="cic"><I.Truck /></span>
             <div><b>Envíos rápidos y seguros</b><small>a todo Chile</small></div>
           </div>
-          <a className="ci" href={`tel:${EMPRESA.telefonoLink}`}>
-            <span className="cic"><I.Phone /></span>
-            <div><b>Catemu · Atención directa</b><small>{EMPRESA.telefono}</small></div>
-          </a>
+          <div className="ci">
+            <span className="cic"><I.Clock /></span>
+            <div><b>Horario de atención</b><small>{EMPRESA.horario}</small></div>
+          </div>
           <a className="ci" href={`mailto:${EMPRESA.email}`}>
             <span className="cic"><I.Mail /></span>
             <div><b>Escríbenos</b><small>{EMPRESA.email}</small></div>
@@ -161,12 +162,28 @@ export function Anatomia() {
   )
 }
 
+// Tarjeta oscura "Datos de contacto": se usa en Contacto y en la sección de la fábrica del inicio.
+export function DatosContacto({ ubicacion = `${EMPRESA.ciudad} · Despacho a todo el país`, contactar }) {
+  return (
+    <div className="cdatos">
+      <h3>Datos de contacto</h3>
+      <a className="row" href={`tel:${EMPRESA.telefonoLink}`}><div className="ic"><I.Phone /></div><div><b>Teléfono / WhatsApp</b><span>{EMPRESA.telefono}</span></div></a>
+      <a className="row" href={`mailto:${EMPRESA.email}`}><div className="ic"><I.Mail /></div><div><b>Email</b><span>{EMPRESA.email}</span></div></a>
+      <div className="row"><div className="ic"><I.Pin /></div><div><b>Ubicación</b><span>{ubicacion}</span></div></div>
+      <div className="row"><div className="ic"><I.Clock /></div><div><b>Horario</b><span>{EMPRESA.horario}</span></div></div>
+      {contactar ? (
+        <div className="acts">
+          <a className="btn outline dark" href={mapaRuta()} target="_blank" rel="noopener noreferrer"><I.Pin /> Cómo llegar</a>
+          <Link className="btn" to="/contacto">Contáctanos <I.Arrow /></Link>
+        </div>
+      ) : (
+        <a className="btn outline dark block" href={mapaRuta()} target="_blank" rel="noopener noreferrer"><I.Pin /> Cómo llegar</a>
+      )}
+    </div>
+  )
+}
+
 export function Ubicacion() {
-  const datos = [
-    { ic: <I.Pin />, t: 'Dirección', v: FABRICA.direccion },
-    { ic: <I.Clock />, t: 'Horario', v: FABRICA.horario },
-    { ic: <I.Phone />, t: 'Teléfono', v: [FABRICA.telefono], href: `tel:${FABRICA.telefonoLink}` },
-  ]
   return (
     <section className="ubic">
       <div className="wrap">
@@ -174,33 +191,35 @@ export function Ubicacion() {
           texto="Fabricamos nuestros paneles SIP en Chagres, Catemu. Ven a conocerlos y a cotizar tu proyecto en persona." />
 
         <div className="ubic-top rv">
-          <figure className="ubic-foto">
-            <img src={FABRICA.foto} alt="Fábrica de paneles SIP de Valle Construcciones en Chagres, Catemu" loading="lazy" />
-            <figcaption><b>{FABRICA.titulo}</b><span>{FABRICA.lugar}</span></figcaption>
-          </figure>
-
+          <DatosContacto contactar ubicacion={FABRICA.direccion.join(', ')} />
           <div className="ubic-mapa">
             <iframe title="Mapa de la fábrica" src={mapaEmbed()} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             <a className="ubic-ampliar" href={mapaVer()} target="_blank" rel="noopener noreferrer">Ampliar mapa <I.Arrow /></a>
           </div>
         </div>
       </div>
-
-      <div className="ubic-franja">
-        {datos.map((d) => {
-          const Tag = d.href ? 'a' : 'div'
-          return (
-            <Tag className="ubic-dato" key={d.t} href={d.href}>
-              <span className="ic">{d.ic}</span>
-              <span>
-                <small>{d.t}</small>
-                {d.v.map((l) => <span className="v" key={l}>{l}</span>)}
-              </span>
-            </Tag>
-          )
-        })}
-        <a className="ubic-llegar" href={mapaRuta()} target="_blank" rel="noopener noreferrer">Cómo llegar <I.Arrow /></a>
-      </div>
     </section>
+  )
+}
+// Video que se descarga y reproduce (sin sonido, en bucle) solo cuando entra en pantalla.
+// Con controles, el visitante puede activar el sonido o pausarlo. `inicio`: segundo desde el que parte (y vuelve en el bucle).
+export function VideoAuto({ src, label, className = '', controles = false, inicio = 0 }) {
+  const ref = useRef(null)
+  const [quieto] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || quieto) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {})
+      else v.pause()
+    }, { threshold: 0.25 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [quieto])
+  return (
+    <figure className={`${className} rv`}>
+      <video ref={ref} src={inicio ? `${src}#t=${inicio}` : src} muted loop={!inicio} playsInline preload={quieto ? 'metadata' : 'none'} controls={quieto || controles} aria-label={label}
+        onEnded={inicio ? (e) => { e.currentTarget.currentTime = inicio; e.currentTarget.play().catch(() => {}) } : undefined} />
+    </figure>
   )
 }

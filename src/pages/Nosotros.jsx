@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useTitle } from '../hooks.js'
-import { CtaBand, Marquee, PageHero } from '../components/Bloques.jsx'
-import { Valores } from './Inicio.jsx'
+import { CtaBand, Marquee, PageHero, SecHead, VideoAuto } from '../components/Bloques.jsx'
 import * as I from '../icons.jsx'
 
 export default function Nosotros() {
@@ -9,13 +8,13 @@ export default function Nosotros() {
   return (
     <>
       <PageHero eyebrow="Quiénes somos" titulo="Valle Construcciones"
-        texto="Desde Catemu construimos y despachamos soluciones SIP a todo Chile." />
+        texto="Fabricamos paneles SIP en Catemu y los llevamos a cualquier rincón de Chile." />
 
       <section className="about">
         <div className="wrap">
           <div className="grid">
             <div className="pic rv">
-              <img src="/img/hero.jpg" alt="Obra terminada con paneles SIP" loading="lazy" />
+              <img src="/img/obra-equipo.jpg" alt="Equipo de Valle Construcciones montando la cubierta de una casa con paneles SIP" loading="lazy" />
               <div className="badge"><b>SIP</b><small>Structural Insulated Panel</small></div>
             </div>
             <div className="rv">
@@ -36,7 +35,13 @@ export default function Nosotros() {
       </section>
 
       <Marquee />
-      <Valores />
+      <section className="nos-video">
+        <div className="wrap">
+          <SecHead center eyebrow="En terreno" titulo="Nuestras obras" resalte="desde el aire"
+            texto="Así trabajamos cada proyecto: paneles SIP fabricados y montados por nuestro equipo." />
+          <VideoAuto className="nv-video" controles inicio={3} src="/video/nosotros.mp4" label="Video del equipo de Valle Construcciones trabajando en obra" />
+        </div>
+      </section>
       <CtaBand />
     </>
   )

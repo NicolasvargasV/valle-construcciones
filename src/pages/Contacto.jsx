@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { EMPRESA, waLink } from '../data.js'
 import { useTitle } from '../hooks.js'
-import { PageHero, SecHead, Ubicacion } from '../components/Bloques.jsx'
+import { DatosContacto, PageHero, SecHead } from '../components/Bloques.jsx'
 import * as I from '../icons.jsx'
 
 const TIPOS = ['Paneles SIP', 'Casa llave en mano', 'Ampliación o segundo piso', 'Otro proyecto']
@@ -76,21 +76,14 @@ export default function Contacto() {
 
   return (
     <>
-      <PageHero eyebrow="Hablemos" titulo="Contáctanos"
+      <PageHero grande img="/img/fabrica.webp" eyebrow="Hablemos" titulo="Contáctanos"
         texto="Cotiza sin costo. Un ejecutivo te responderá a la brevedad." />
 
       <section className="contact">
         <div className="wrap">
           <SecHead eyebrow="Cotización" titulo="Cuéntanos sobre" resalte="tu proyecto" />
           <div className="grid">
-            <div className="info rv">
-              <h3>Datos de contacto</h3>
-              <a className="row" href={`tel:${EMPRESA.telefonoLink}`}><div className="ic"><I.Phone /></div><div><b>Teléfono / WhatsApp</b><span>{EMPRESA.telefono}</span></div></a>
-              <a className="row" href={`mailto:${EMPRESA.email}`}><div className="ic"><I.Mail /></div><div><b>Email</b><span>{EMPRESA.email}</span></div></a>
-              <div className="row"><div className="ic"><I.Pin /></div><div><b>Ubicación</b><span>{EMPRESA.ciudad} · Despacho a todo el país</span></div></div>
-              <div className="row"><div className="ic"><I.Clock /></div><div><b>Horario</b><span>{EMPRESA.horario}</span></div></div>
-              <a className="btn wa block" href={waLink()} target="_blank" rel="noopener noreferrer"><I.WhatsApp /> Escríbenos por WhatsApp</a>
-            </div>
+            <div className="rv"><DatosContacto /></div>
 
             {enviado ? (
               <div className="form ok rv in" role="status" aria-live="polite">
@@ -128,8 +121,6 @@ export default function Contacto() {
           </div>
         </div>
       </section>
-
-      <Ubicacion />
     </>
   )
 }

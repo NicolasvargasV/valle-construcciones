@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { EMPRESA, waLink } from '../data.js'
+import { EMPRESA, FABRICA, mapaVer, waLink } from '../data.js'
 import { usePageEffects } from '../hooks.js'
 import * as I from '../icons.jsx'
 
@@ -36,7 +36,7 @@ export default function Layout() {
         <div className="wrap">
           <div className="soc"><Redes /></div>
           <div className="info">
-            <a href={`tel:${EMPRESA.telefonoLink}`}><I.Phone /><b>CATEMU:</b> {EMPRESA.telefono}</a>
+            <a href={mapaVer()} target="_blank" rel="noopener noreferrer"><I.Pin /><b>FÁBRICA:</b> {FABRICA.lugar}</a>
             <span className="sep">|</span>
             <a href={`mailto:${EMPRESA.email}`}>{EMPRESA.email}</a>
             <span className="sep">|</span>

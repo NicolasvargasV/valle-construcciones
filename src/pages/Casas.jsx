@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { CASAS } from '../data.js'
 import { useTitle } from '../hooks.js'
-import { CasaCard, CtaBand, PageHero, SecHead } from '../components/Bloques.jsx'
+import { CasaCard, CtaBand, PageHero, SecHead, VideoAuto } from '../components/Bloques.jsx'
+import * as I from '../icons.jsx'
 
 export default function Casas() {
   useTitle('Casas SIP')
@@ -21,6 +22,24 @@ export default function Casas() {
               </CasaCard>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="obra-video">
+        <div className="wrap">
+          <div className="ov-txt rv">
+            <span className="eyebrow">Obra real</span>
+            <h2>Así se levanta una <em>casa SIP</em></h2>
+            <div className="rule" />
+            <p>Muros de paneles SIP ya montados en terreno: estructura y aislación en una sola pieza, en una obra en seco, limpia y veloz.</p>
+            <ul>
+              <li><I.Check /> Paneles fabricados en Chagres, Catemu</li>
+              <li><I.Check /> Montaje rápido, sin faenas húmedas</li>
+              <li><I.Check /> Despacho a obra en todo Chile</li>
+            </ul>
+            <Link className="btn" to="/contacto?producto=Casa%20SIP">Cotizar mi casa <I.Arrow /></Link>
+          </div>
+          <VideoAuto className="ov-video" src="/video/obra-sip.mp4" label="Video de una casa SIP en obra" />
         </div>
       </section>
 

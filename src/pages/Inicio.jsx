@@ -1,22 +1,80 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CASAS, PANELES } from '../data.js'
+import { CASAS, ESPESORES, PANELES } from '../data.js'
 import { useTitle } from '../hooks.js'
 import { CasaCard, ContactBar, Marquee, Ubicacion, PanelCard, SecHead } from '../components/Bloques.jsx'
 import * as I from '../icons.jsx'
 
 const SLIDES = [
-  { h: 'Permite todo tipo de diseño arquitectónico', l: ['Limpia y rápida instalación.', 'Eficiente desempeño en aislación térmica.'], img: '/img/casa-negra.webp', sm: '/img/casa-negra-sm.webp', pos: 'center 50%', alt: 'Casa SIP terminada con revestimiento gris oscuro' },
   { h: 'Estructura y aislación en una sola pieza', l: ['Muros y cubiertas que soportan y aíslan.', 'Obra en seco, limpia y veloz.'], img: '/img/hero.jpg', pos: 'center 48%', alt: 'Casa SIP de fachada negra en obra' },
+  { h: 'Permite todo tipo de diseño arquitectónico', l: ['Limpia y rápida instalación.', 'Eficiente desempeño en aislación térmica.'], img: '/img/casa-negra.webp', sm: '/img/casa-negra-sm.webp', pos: 'center 50%', alt: 'Casa SIP terminada con revestimiento gris oscuro' },
   { h: 'Tu casa SIP, lista para habitar', l: ['Modelos llave en mano.', 'Confort térmico todo el año.'], img: '/img/casa-blanca.webp', sm: '/img/casa-blanca-sm.webp', pos: 'center 35%', alt: 'Casa SIP blanca terminada' },
 ]
 
 export const VALORES = [
-  { ic: <I.Sun />, b: 'Hasta 50%', h: 'menos en calefacción', p: 'Aislación continua sin puentes térmicos: confort estable todo el año.' },
-  { ic: <I.Bolt />, b: 'Semanas', h: 'no meses de obra', p: 'Montaje en seco con paneles de gran formato. Menos mano de obra y menos imprevistos.' },
-  { ic: <I.Shield />, b: '1 pieza', h: 'estructura + aislación', p: 'Liviano y monolítico: excelente respuesta sísmica.' },
-  { ic: <I.Plan />, b: 'Cualquier', h: 'diseño arquitectónico', p: 'Viviendas, ampliaciones, segundos pisos, oficinas y cabañas.' },
+  { ic: <I.Sun />, b: 'Eficiente', h: 'confort todo el año', p: 'El núcleo aislante mantiene la temperatura estable: menos frío en invierno, menos calor en verano.' },
+  { ic: <I.Bolt />, b: 'Rápido', h: 'montaje', p: 'Los paneles llegan listos para instalar y la casa se arma en un par de semanas.' },
+  { ic: <I.Shield />, b: 'Firme', h: 'estructura y aislación', p: 'Cada panel soporta carga y aísla a la vez: una construcción liviana y resistente.' },
+  { ic: <I.Plan />, b: 'Versátil', h: 'se adapta a tu diseño', p: 'Casas, ampliaciones, segundos pisos, oficinas y cabañas.' },
 ]
+
+// Carrusel de espesores: 3 tarjetas a la vista (2 en tablet, 1 en celular) y flechas para avanzar.
+function porVista() {
+  if (window.matchMedia('(max-width: 640px)').matches) return 1
+  if (window.matchMedia('(max-width: 960px)').matches) return 2
+  return 3
+}
+
+function Espesores() {
+  const [n, setN] = useState(porVista)
+  const [i, setI] = useState(0)
+  const [x0, setX0] = useState(null)
+  const max = ESPESORES.length - n
+  useEffect(() => {
+    const f = () => setN(porVista())
+    window.addEventListener('resize', f)
+    return () => window.removeEventListener('resize', f)
+  }, [])
+  useEffect(() => { if (i > max) setI(max) }, [i, max])
+  const ir = (d) => setI((v) => Math.min(max, Math.max(0, v + d)))
+  return (
+    <section className="esp">
+      <div className="wrap">
+        <div className="esp-caja">
+        <div className="esp-head">
+          <SecHead eyebrow="Elige tu panel" titulo="Espesores" resalte="disponibles"
+            texto="Placa OSB de 9,5 mm y palo bruto dimensionado según el espesor." />
+          <div className="esp-nav">
+            <button type="button" onClick={() => ir(-1)} disabled={i === 0} aria-label="Ver espesores anteriores"><I.ChevL /></button>
+            <button type="button" onClick={() => ir(1)} disabled={i >= max} aria-label="Ver más espesores"><I.ChevR /></button>
+          </div>
+        </div>
+        <div className="esp-vista rv"
+          onTouchStart={(e) => setX0(e.touches[0].clientX)}
+          onTouchEnd={(e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) ir(d < 0 ? 1 : -1); setX0(null) }}>
+          <ul className="esp-pista" style={{ '--n': n, '--i': i }}>
+            {ESPESORES.map((e, k) => (
+              <li className="esp-card" key={e.mm} aria-hidden={k < i || k >= i + n}>
+                <div className="esp-vis">
+                  <img src="/img/panel-sip-valle.jpg" alt={`Panel SIP Valle Construcciones de ${e.mm} mm con placa OSB de ${e.osb} mm`} loading="lazy" width="720" height="747" />
+                  <span className="esp-tag">{e.mm} mm</span>
+                </div>
+                <div className="esp-bd">
+                  <h3>Panel SIP {e.mm} mm – OSB {e.osb} / Palo bruto dimensionado {e.palo}&Prime;</h3>
+                  <Link to={`/contacto?producto=${encodeURIComponent(`Panel SIP ${e.mm} mm – OSB ${e.osb} / Palo ${e.palo}"`)}`} tabIndex={k < i || k >= i + n ? -1 : undefined}>Cotizar {e.mm} mm <I.Arrow /></Link>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="esp-dots" aria-hidden="true">
+          {Array.from({ length: max + 1 }, (_, k) => <button type="button" tabIndex={-1} key={k} className={k === i ? 'on' : ''} onClick={() => setI(k)} />)}
+        </div>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 function Hero() {
   const [i, setI] = useState(0)
@@ -70,7 +128,7 @@ export function Valores() {
   return (
     <section className="feat">
       <div className="wrap">
-        <SecHead center eyebrow="Por qué elegir SIP" titulo="Características" resalte="que marcan la diferencia" />
+        <SecHead center eyebrow="Por qué elegir SIP" titulo="Cuatro razones para" resalte="construir con SIP" />
         <div className="vals">
           {VALORES.map((v) => (
             <div className="card val rv" key={v.b}>
@@ -125,6 +183,8 @@ export default function Inicio() {
         </div>
       </section>
 
+      <Espesores />
+
       <Valores />
 
       <section className="pan">
@@ -134,6 +194,7 @@ export default function Inicio() {
           <div className="grid">{PANELES.map((p) => <PanelCard key={p.id} p={p} />)}</div>
         </div>
       </section>
+
 
       <Marquee />
 

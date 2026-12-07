@@ -48,6 +48,14 @@ export const PANELES = [
   },
 ]
 
+// Espesores de panel SIP (carrusel del inicio): espesor total, placa OSB y palo bruto dimensionado que lleva.
+export const ESPESORES = [
+  { mm: 70, osb: '9,5', palo: '2x2' },
+  { mm: 90, osb: '9,5', palo: '2x2' },
+  { mm: 95, osb: '9,5', palo: '2x3' },
+  { mm: 121, osb: '9,5', palo: '2x4' },
+]
+
 export const CASAS = [
   { nombre: 'Casa Clásica', m2: 'Desde 48 m²', desc: 'Vivienda de uno o dos pisos con distribución flexible. El modelo más solicitado.', variante: 'clasica', img: '/img/modelo-clasica.webp', alt: 'Casa SIP con revestimiento café y techo inclinado' },
   { nombre: 'Casa Mediterránea', m2: 'Desde 72 m²', desc: 'Líneas rectas y amplios ventanales. Diseño contemporáneo de gran luminosidad.', variante: 'mediterranea', img: '/img/modelo-mediterranea.webp', alt: 'Casa SIP blanca de líneas rectas' },
