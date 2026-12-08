@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CASAS, ESPESORES, PANELES } from '../data.js'
+import { CASAS, ESPESORES, PANELES, waLink } from '../data.js'
 import { useTitle } from '../hooks.js'
-import { CasaCard, ContactBar, Marquee, Ubicacion, PanelCard, SecHead } from '../components/Bloques.jsx'
+import { CasaCard, ContactBar, Marquee, Medidas, Ubicacion, PanelCard, SecHead } from '../components/Bloques.jsx'
 import * as I from '../icons.jsx'
 
 const SLIDES = [
@@ -43,7 +43,7 @@ function Espesores() {
         <div className="esp-caja">
         <div className="esp-head">
           <SecHead eyebrow="Elige tu panel" titulo="Espesores" resalte="disponibles"
-            texto="Placa OSB de 9,5 mm y palo bruto dimensionado según el espesor." />
+            texto="Precios por panel, IVA incluido. Estructura de pino dimensionado según el espesor." />
           <div className="esp-nav">
             <button type="button" onClick={() => ir(-1)} disabled={i === 0} aria-label="Ver espesores anteriores"><I.ChevL /></button>
             <button type="button" onClick={() => ir(1)} disabled={i >= max} aria-label="Ver más espesores"><I.ChevR /></button>
@@ -54,14 +54,15 @@ function Espesores() {
           onTouchEnd={(e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) ir(d < 0 ? 1 : -1); setX0(null) }}>
           <ul className="esp-pista" style={{ '--n': n, '--i': i }}>
             {ESPESORES.map((e, k) => (
-              <li className="esp-card" key={e.mm} aria-hidden={k < i || k >= i + n}>
+              <li className="esp-card" key={e.id} aria-hidden={k < i || k >= i + n}>
                 <div className="esp-vis">
-                  <img src="/img/panel-sip-valle.jpg" alt={`Panel SIP Valle Construcciones de ${e.mm} mm con placa OSB de ${e.osb} mm`} loading="lazy" width="720" height="747" />
-                  <span className="esp-tag">{e.mm} mm</span>
+                  <img src="/img/panel-sip-valle.jpg" alt={`${e.nombre} para pino ${e.palo}`} loading="lazy" width="720" height="747" />
                 </div>
                 <div className="esp-bd">
-                  <h3>Panel SIP {e.mm} mm – OSB {e.osb} / Palo bruto dimensionado {e.palo}&Prime;</h3>
-                  <Link to={`/contacto?producto=${encodeURIComponent(`Panel SIP ${e.mm} mm – OSB ${e.osb} / Palo ${e.palo}"`)}`} tabIndex={k < i || k >= i + n ? -1 : undefined}>Cotizar {e.mm} mm <I.Arrow /></Link>
+                  <h3><Medidas>{e.nombre}</Medidas></h3>
+                  <span className="esp-spec">Pino {e.palo} · {e.mm} mm</span>
+                  <p className="esp-precio"><b>{e.precio}</b> IVA inc.</p>
+                  <a href={waLink(`Hola, quiero cotizar el ${e.nombre} para pino ${e.palo} (${e.precio} IVA inc.). ¿Me pueden dar más información?`)} target="_blank" rel="noopener noreferrer" tabIndex={k < i || k >= i + n ? -1 : undefined}>Cotizar <I.Arrow /></a>
                 </div>
               </li>
             ))}

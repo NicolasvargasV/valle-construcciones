@@ -226,3 +226,8 @@ export function VideoAuto({ src, label, className = '', controles = false, inici
     </figure>
   )
 }
+
+// Títulos en mayúsculas: las medidas ("11,1 mm", "2x3") conservan sus minúsculas.
+export function Medidas({ children }) {
+  return String(children).split(/(\d+(?:,\d+)?\s?mm|\dx\d)/).map((t, k) => (k % 2 ? <span className="nt" key={k}>{t}</span> : t))
+}

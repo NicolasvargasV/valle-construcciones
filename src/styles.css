@@ -186,6 +186,24 @@ section{padding:84px 0}
 .more{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-head);text-transform:uppercase;letter-spacing:.08em;font-size:.74rem;font-weight:600;color:var(--red)}
 .more svg{width:15px;height:15px}
 
+.nt{text-transform:none}
+
+/* lista de precios (página paneles) */
+.pz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pz{display:flex;flex-direction:column;border:1px solid var(--line);background:#fff;transition:.22s}
+.pz:hover{box-shadow:0 16px 36px rgba(0,0,0,.1);transform:translateY(-4px)}
+.pz-img{position:relative;height:210px;background:#f4f2ef;overflow:hidden}
+.pz-img img{width:100%;height:100%;object-fit:contain;padding:22px 16px 8px;transition:transform .3s}
+.pz:hover .pz-img img{transform:scale(1.05)}
+.pz-bd{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.pz h3{font-size:1.1rem;line-height:1.3}
+.pz p{color:var(--muted);font-size:.9rem;margin:8px 0 18px;flex:1}
+.pz-pie{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.pz-precio b{display:block;font-family:var(--f-head);font-size:1.7rem;line-height:1;color:var(--ink)}
+.pz-precio small{color:var(--muted);font-size:.78rem}
+@media(max-width:1000px){.pz-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.pz-grid{grid-template-columns:1fr}}
+
 /* paneles (página) */
 .plist{display:grid;gap:28px}
 .prow{display:grid;grid-template-columns:340px 1fr;border:1px solid var(--line);background:#fff;scroll-margin-top:80px}
@@ -441,6 +459,10 @@ section{padding:84px 0}
 .esp-bd{padding:16px 20px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;flex:1}
 .esp-bd h3{font-size:1rem;line-height:1.35;margin-bottom:18px;flex:1}
 .esp-bd p{margin:8px 0 18px;color:var(--muted);font-size:.95rem;flex:1}
+.esp-bd h3:has(+ .esp-spec){flex:0;margin-bottom:10px}
+.esp-spec{margin-bottom:14px;color:var(--ink);font-size:.98rem;font-weight:600;letter-spacing:.02em}
+.esp-bd .esp-precio{flex:1;margin:0 0 16px;color:var(--muted);font-size:.85rem;letter-spacing:.02em}
+.esp-precio b{font-family:var(--f-head);font-size:1.6rem;font-weight:700;color:var(--ink);letter-spacing:0;margin-right:4px}
 .esp-bd a{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-head);text-transform:uppercase;letter-spacing:.1em;font-size:.82rem;font-weight:600;color:var(--red)}
 .esp-bd a svg{width:15px;height:15px;transition:transform .25s}
 .esp-bd a:hover svg{transform:translateX(4px)}

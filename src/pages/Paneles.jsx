@@ -1,7 +1,6 @@
-import { Link } from 'react-router-dom'
-import { PANELES, waLink } from '../data.js'
+import { PRECIOS, waLink } from '../data.js'
 import { useTitle } from '../hooks.js'
-import { Anatomia, CtaBand, PageHero, SecHead } from '../components/Bloques.jsx'
+import { Anatomia, CtaBand, Medidas, PageHero, SecHead } from '../components/Bloques.jsx'
 import * as I from '../icons.jsx'
 
 export default function Paneles() {
@@ -11,22 +10,23 @@ export default function Paneles() {
       <PageHero grande lado img="/img/paneles-prensa.png" pos="center 60%" eyebrow="Línea de productos" titulo="Paneles SIP"
         texto="Paneles estructurales aislantes para muros, tabiques y cubiertas, con despacho a todo Chile." />
 
-      <section className="pan">
+      <section className="precios">
         <div className="wrap">
-          <SecHead eyebrow="Catálogo" titulo="Elige el panel" resalte="para tu proyecto"
-            texto="Todos nuestros paneles combinan tableros OSB con núcleo de EPS. Cambia la cara exterior según la terminación que buscas." />
-          <div className="plist">
-            {PANELES.map((p) => (
-              <article className="prow rv" id={p.id} key={p.id}>
-                <div className="pimg"><img src={p.img} alt={p.nombre} loading="lazy" /><span className="tag">{p.tag}</span></div>
-                <div className="pbody">
-                  <h3>{p.nombre}</h3>
-                  <p>{p.corto}</p>
-                  <h4>Usos recomendados</h4>
-                  <ul className="checks">{p.usos.map((u) => <li key={u}><I.Check />{u}</li>)}</ul>
-                  <div className="acts">
-                    <Link className="btn" to={`/contacto?producto=${encodeURIComponent(p.nombre)}`}>Cotizar este panel</Link>
-                    <a className="btn outline" href={waLink(`Hola, quiero cotizar el ${p.nombre}.`)} target="_blank" rel="noopener noreferrer"><I.WhatsApp /> WhatsApp</a>
+          <SecHead eyebrow="Lista de precios" titulo="Elige el panel" resalte="para tu proyecto"
+            texto="Valores por panel con IVA incluido. El espesor total depende de la estructura de pino." />
+          <div className="pz-grid">
+            {PRECIOS.map((p) => (
+              <article className="pz rv" key={p.id}>
+                <div className="pz-img">
+                  <img src={p.img} alt={p.nombre} loading="lazy" />
+                  <span className="tag">Pino {p.palo} · {p.mm} mm</span>
+                </div>
+                <div className="pz-bd">
+                  <h3><Medidas>{p.nombre}</Medidas></h3>
+                  <p>{p.desc}</p>
+                  <div className="pz-pie">
+                    <div className="pz-precio"><b>{p.precio}</b><small>IVA incluido</small></div>
+                    <a className="more" href={waLink(`Hola, quiero cotizar el ${p.nombre} (${p.precio} IVA inc.). ¿Me pueden dar más información?`)} target="_blank" rel="noopener noreferrer">Cotizar <I.Arrow /></a>
                   </div>
                 </div>
               </article>
