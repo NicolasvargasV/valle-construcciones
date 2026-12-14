@@ -95,12 +95,12 @@ export const FABRICA = {
   horario: ['Lunes a viernes', '08:30 a 18:00 hrs'],
   telefono: '+56 9 8846 2494',
   telefonoLink: '+56988462494',
-  mapa: 'Camino Chagres, Catemu, Valparaíso, Chile',
+  mapa: '-32.79099,-70.9616884', // Valle Construcciones - Sip Valle (Google Maps)
   foto: '/img/fabrica.webp',
 }
 
 const q = () => encodeURIComponent(FABRICA.mapa)
-export const mapaEmbed = () => `https://maps.google.com/maps?q=${q()}&z=14&output=embed`
+export const mapaEmbed = () => `https://maps.google.com/maps?q=${q()}&z=17&output=embed`
 export const mapaVer = () => `https://www.google.com/maps/search/?api=1&query=${q()}`
 export const mapaRuta = () => `https://www.google.com/maps/dir/?api=1&destination=${q()}`
 export const wazeRuta = () =>
