@@ -5,3 +5,7 @@ dist
 .env
 .env.*
 .wrangler
+
+# Cloudflare local
+.wrangler/
+.dev.vars

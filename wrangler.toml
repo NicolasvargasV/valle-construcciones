@@ -1,0 +1,14 @@
+name = "valle-construcciones"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+
+# Base de datos de modelos (D1) y archivos subidos desde el panel (KV, incluido en el plan gratis).
+# IDs reales de la cuenta de Cloudflare.
+[[d1_databases]]
+binding = "DB"
+database_name = "valle-db"
+database_id = "b579f4fa-e50b-48e5-84bc-c7471d1c5196"
+
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "3c377d408d2a408e830983da0e4d4493"

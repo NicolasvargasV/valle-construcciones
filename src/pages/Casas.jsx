@@ -18,7 +18,7 @@ export default function Casas() {
           <div className="grid">
             {CASAS.map((c) => (
               <CasaCard key={c.nombre} c={c}>
-                <Link className="more" to={`/contacto?producto=${encodeURIComponent(c.nombre)}`}>Cotizar este modelo →</Link>
+                <Link className="more" to={`/casas/${c.linea}`}>Ver modelos →</Link>
               </CasaCard>
             ))}
           </div>

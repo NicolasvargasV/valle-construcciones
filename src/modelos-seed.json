@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "slug": "clasica-75",
+    "linea": "clasica",
+    "nombre": "Clásica 75",
+    "m2": 75,
+    "dormitorios": 3,
+    "banos": 1,
+    "pisos": 1,
+    "precio": 11200000,
+    "etiqueta": "Más solicitado",
+    "orden": 1,
+    "publicado": true,
+    "descripcion": "Vivienda de un piso que separa la zona social de la zona de descanso: living-comedor integrado con cocina y logia, y hacia el otro costado tres dormitorios y un baño. Construida con paneles SIP y vigas a la vista, con interiores amplios y luminosos.",
+    "recintos": ["Cocina independiente", "Logia y acceso"],
+    "fotos": [
+      "/img/modelos/clasica-75/1.webp",
+      "/img/modelos/clasica-75/2.webp",
+      "/img/modelos/clasica-75/3.webp",
+      "/img/modelos/clasica-75/4.webp",
+      "/img/modelos/clasica-75/5.webp"
+    ],
+    "pdf": "/docs/ficha-clasica-75.pdf",
+    "adicionales": [
+      { "id": "piso-sip", "nombre": "Añadir piso SIP", "detalle": "Piso estructural con paneles SIP", "precio": 2750000 },
+      { "id": "radier", "nombre": "Añadir radier", "detalle": "(Según estudio previo)", "precio": 8750000 }
+    ],
+    "superficie": ["Total construida: 75 m²", "Vivienda de 1 piso"],
+    "distribucion": ["Living-comedor", "Cocina y logia", "3 dormitorios · 1 baño", "Acceso"],
+    "sistema": {
+      "texto": "Paneles SIP con vigas a la vista",
+      "espesores": [
+        { "valor": "124 mm", "etiqueta": "Muros ext." },
+        { "valor": "97 mm", "etiqueta": "Muros int." },
+        { "valor": "124 mm", "etiqueta": "Techumbre" }
+      ]
+    }
+  }
+]

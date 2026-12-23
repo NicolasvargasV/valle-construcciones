@@ -60,3 +60,51 @@ export const Instagram = () => (
 export const WhatsApp = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.7-3.2-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.3 5.2 4.6 2 .8 2.7.9 3.7.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z" /><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1120.2 12 8.2 8.2 0 0112 20.2z" /></svg>
 )
+
+/* ---- Catálogo de casas ---- */
+export const Bed = () => (
+  <svg viewBox="0 0 24 24" {...s} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 00-3-3h-7v5" /><circle cx="7" cy="11" r="1.6" /></svg>
+)
+export const Bath = () => (
+  <svg viewBox="0 0 24 24" {...s} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16v2a4 4 0 01-4 4H8a4 4 0 01-4-4v-2zM6 12V6a2 2 0 013.5-1.3M7 18l-1 2M17 18l1 2" /></svg>
+)
+export const Area = () => (
+  <svg viewBox="0 0 24 24" {...s} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" /><path d="M4 9h5M9 4v5" /></svg>
+)
+export const Piso = () => (
+  <svg viewBox="0 0 24 24" {...s} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 11l8-6 8 6M6 10v9h12v-9" /></svg>
+)
+export const Cocina = () => (
+  <svg viewBox="0 0 24 24" {...s} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1" /><path d="M4 9h16" /><circle cx="8" cy="6" r=".6" /><circle cx="12" cy="6" r=".6" /><rect x="8" y="12" width="8" height="6" /></svg>
+)
+export const Acceso = () => (
+  <svg viewBox="0 0 24 24" {...s} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M4 20h16M10 20v-6h4v6" /></svg>
+)
+export const Sliders = () => (
+  <svg viewBox="0 0 24 24" {...s} strokeLinecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>
+)
+export const Grilla = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg>
+)
+export const Lista = () => (
+  <svg viewBox="0 0 24 24" {...s} strokeLinecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" /></svg>
+)
+export const Descarga = () => (
+  <svg viewBox="0 0 24 24" {...s} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
+)
+export const Camara = () => (
+  <svg viewBox="0 0 24 24" {...s} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2" /><circle cx="12" cy="13" r="3.4" /><path d="M8 6l1.5-2h5L16 6" /></svg>
+)
+export const Chat = () => (
+  <svg viewBox="0 0 24 24" {...s} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 01-11.8 7L4 20l1.1-4A8 8 0 1120 12z" /></svg>
+)
+/* Íconos de las pestañas de línea */
+export const LineaClasica = () => (
+  <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M4 22L24 6l20 16M9 19v17h30V19M20 36V26h8v10" /><path d="M31 24h5v5h-5z" /></svg>
+)
+export const LineaMediterranea = () => (
+  <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M5 36V16h14v8h12v-8h12v20zM5 36h38" /><path d="M10 22h4M10 28h4M34 22h4M34 28h4M22 30h4v6h-4z" /></svg>
+)
+export const LineaContemporanea = () => (
+  <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M4 14h36l4 4v18H4zM4 14l4-5h32" /><path d="M10 22h14v8H10zM30 22h8v14" /></svg>
+)

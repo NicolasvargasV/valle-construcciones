@@ -1,0 +1,83 @@
+.ad{min-height:100vh;background:#f3f2ef;color:#1a1a1a;font-family:var(--f-body);padding:28px 16px 80px}
+.ad *{box-sizing:border-box}
+.ad-wrap{max-width:1040px;margin:0 auto}
+.ad-cargando{text-align:center;padding:80px 0;color:#777}
+.ad-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ad-top h1{font-size:1.8rem}
+.ad-top p{margin:6px 0 0;color:#666;font-size:.92rem}
+.ad-top a{color:var(--red);text-decoration:underline}
+.ad-top-acc{display:flex;gap:10px;flex-wrap:wrap}
+.ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border:2px solid #1a1a1a;background:#fff;color:#1a1a1a;font:600 .8rem var(--f-head);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.15s;line-height:1.1}
+.ad-btn:hover:not(:disabled){background:#1a1a1a;color:#fff}
+.ad-btn:disabled{opacity:.5;cursor:default}
+.ad-btn.rojo{background:var(--red);border-color:var(--red);color:#fff}
+.ad-btn.rojo:hover:not(:disabled){background:var(--red-d);border-color:var(--red-d)}
+.ad-btn.peligro{border-color:#b3261e;color:#b3261e}
+.ad-btn.peligro:hover:not(:disabled){background:#b3261e;color:#fff}
+.ad-btn.archivo{position:relative;overflow:hidden}
+.ad-btn.archivo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ad-error,.ad-ok,.ad-aviso{padding:12px 16px;margin:0 0 16px;font-size:.92rem;border-left:4px solid}
+.ad-error{background:#fdeceb;border-color:#b3261e;color:#7a1a14}
+.ad-ok{background:#e8f5ea;border-color:#2e7d32;color:#1b5e20}
+.ad-aviso{background:#fff4dc;border-color:#d99a00;color:#6b4b00}
+.ad-vacio{background:#fff;padding:50px;text-align:center;color:#666}
+.ad-tabla{background:#fff;overflow-x:auto}
+.ad table{width:100%;border-collapse:collapse;font-size:.93rem}
+.ad th{text-align:left;font:600 .7rem var(--f-head);letter-spacing:.14em;text-transform:uppercase;color:#777;padding:12px 14px;border-bottom:2px solid #eee}
+.ad td{padding:12px 14px;border-bottom:1px solid #eee;vertical-align:middle}
+.ad td small{display:block;color:#888;font-size:.76rem}
+.ad-th{width:84px}
+.ad-th img,.ad-th span{display:block;width:72px;height:50px;object-fit:cover;background:#e6e3de}
+.ad-fila-acc{white-space:nowrap;display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.ad-fila-acc .ad-btn{padding:8px 11px;font-size:.7rem}
+.ad-pill{border:0;padding:6px 12px;border-radius:99px;background:#e1ded9;color:#555;font:600 .74rem var(--f-body);cursor:pointer}
+.ad-pill.on{background:#d7f0db;color:#1b5e20}
+
+.ad fieldset{background:#fff;border:0;margin:0 0 18px;padding:22px 24px 24px}
+.ad legend{float:left;width:100%;padding:0 0 14px;font:600 1.05rem var(--f-head);letter-spacing:.08em;text-transform:uppercase}
+.ad legend+*{clear:both}
+.ad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:14px}
+.ad-grid.dos{grid-template-columns:1fr 1fr}
+.ad-campo{display:flex;flex-direction:column;gap:5px;font-size:.84rem;font-weight:600;margin-bottom:6px}
+.ad-campo.ancho{margin-bottom:12px}
+.ad-campo small{font-weight:400;color:#888;font-size:.76rem;word-break:break-all}
+.ad input:not([type=checkbox]):not([type=file]),.ad select,.ad textarea{width:100%;padding:10px 12px;border:1px solid #cfcbc5;background:#fff;font:400 .95rem var(--f-body);color:#1a1a1a;border-radius:0}
+.ad input:focus-visible,.ad select:focus-visible,.ad textarea:focus-visible{outline:3px solid var(--red-l);outline-offset:0}
+.ad-check{display:flex;gap:10px;align-items:center;font-weight:600;font-size:.92rem;cursor:pointer}
+.ad-check input{width:18px;height:18px;accent-color:var(--red)}
+.ad-ayuda{margin:0 0 12px;color:#777;font-size:.86rem}
+.ad-fotos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ad-fotos li{position:relative;background:#eee}
+.ad-fotos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ad-fotos li>div{display:flex;justify-content:space-between;gap:4px;padding:6px;background:#fff;border:1px solid #eee;border-top:0}
+.ad-fotos li>div button{flex:1;padding:6px 0;border:1px solid #ccc;background:#fff;cursor:pointer;font-size:.8rem}
+.ad-fotos li>div button:hover:not(:disabled){background:#1a1a1a;color:#fff}
+.ad-fotos li>div button:disabled{opacity:.35;cursor:default}
+.ad-fotos li>div .x{color:#b3261e}
+.ad-portada{position:absolute;left:6px;top:6px;background:var(--red);color:#fff;font:600 .62rem var(--f-head);letter-spacing:.12em;text-transform:uppercase;padding:4px 8px}
+.ad-subir{background:none!important}
+.ad-subir label{display:grid;place-items:center;height:100%;min-height:130px;border:2px dashed #b9b5ae;color:#555;font-weight:600;cursor:pointer;text-align:center;padding:10px}
+.ad-subir label:hover{border-color:var(--red);color:var(--red)}
+.ad-subir input{display:none}
+.ad-pdf{display:flex;align-items:center;gap:14px;margin:0 0 12px}
+.ad-pdf a{color:var(--red);text-decoration:underline;font-weight:600}
+.ad-fila3{display:grid;grid-template-columns:1.4fr 1.4fr .8fr auto;gap:10px;margin-bottom:10px}
+.ad-fila2{display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;margin-bottom:10px}
+.ad-pie{display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:#f3f2ef;padding:14px 0}
+.ad-login{min-height:80vh;display:grid;place-items:center}
+.ad-login form{background:#fff;padding:36px 34px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.25)}
+.ad-login img{height:auto;max-width:190px}
+.ad-login h1{font-size:1.5rem}
+.ad-login label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.88rem}
+.ad-login .ad-error,.ad-login .ad-aviso{margin:0}
+.ad-volver{text-align:center;color:#777;font-size:.86rem}
+.ad-volver:hover{color:var(--red)}
+@media(max-width:820px){
+  .ad-grid{grid-template-columns:1fr 1fr}
+  .ad-grid.dos{grid-template-columns:1fr}
+  .ad-fila3{grid-template-columns:1fr 1fr}
+  .ad-fila3 .ad-btn{grid-column:1/3}
+  .ad-fila2{grid-template-columns:1fr 1fr}
+  .ad-fila2 .ad-btn{grid-column:1/3}
+}
+@media(max-width:520px){.ad-grid{grid-template-columns:1fr}.ad fieldset{padding:18px 16px}}
