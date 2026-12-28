@@ -77,7 +77,7 @@ export default function Layout() {
               </li>
             ))}
           </ul>
-          <Link to="/casas" className="casas-tag"><I.House /><span>Casas con Paneles SIP</span></Link>
+          <Link to="/casas/clasica" className="casas-tag"><I.House /><span>Casas con Paneles SIP</span></Link>
         </div>
       </nav>
 
