@@ -159,7 +159,7 @@ export default function CasaModelo() {
                 <h3>Sistema constructivo</h3>
                 {sistema.texto && <p>{sistema.texto}</p>}
                 {sistema.espesores.length > 0 && (
-                  <ul className="esp">{sistema.espesores.map((e) => <li key={e.etiqueta + e.valor}><b>{e.valor}</b><small>{e.etiqueta}</small></li>)}</ul>
+                  <ul className="md-esp">{sistema.espesores.map((e) => <li key={e.etiqueta + e.valor}><b>{e.valor}</b><small>{e.etiqueta}</small></li>)}</ul>
                 )}
               </div>
             )}
