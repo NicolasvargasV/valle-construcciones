@@ -39,7 +39,7 @@ export default function Casas() {
             </ul>
             <Link className="btn" to="/contacto?producto=Casa%20SIP">Cotizar mi casa <I.Arrow /></Link>
           </div>
-          <VideoAuto className="ov-video" src="/video/obra-sip.mp4" label="Video de una casa SIP en obra" />
+          <VideoAuto className="ov-video" src="/video/obra-sip.mp4" poster="/video/obra-sip-poster.jpg" label="Video de una casa SIP en obra" />
         </div>
       </section>
 

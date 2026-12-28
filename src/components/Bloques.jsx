@@ -204,24 +204,29 @@ export function Ubicacion() {
     </section>
   )
 }
-// Video que se descarga y reproduce (sin sonido, en bucle) solo cuando entra en pantalla.
-// Con controles, el visitante puede activar el sonido o pausarlo. `inicio`: segundo desde el que parte (y vuelve en el bucle).
-export function VideoAuto({ src, label, className = '', controles = false, inicio = 0 }) {
+// Video que se descarga y reproduce (sin sonido, en bucle) solo cuando se acerca a la pantalla.
+// Mientras no carga muestra `poster`. Con controles, el visitante puede pausarlo. `inicio`: segundo desde el que parte (y vuelve en el bucle).
+export function VideoAuto({ src, poster, label, className = '', controles = false, inicio = 0 }) {
   const ref = useRef(null)
   const [quieto] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
   useEffect(() => {
     const v = ref.current
     if (!v || quieto) return
+    // Empieza a descargar un poco antes de que el video entre en pantalla.
+    const cerca = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { v.preload = 'auto'; cerca.disconnect() }
+    }, { rootMargin: '400px 0px' })
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) v.play().catch(() => {})
       else v.pause()
     }, { threshold: 0.25 })
+    cerca.observe(v)
     io.observe(v)
-    return () => io.disconnect()
+    return () => { cerca.disconnect(); io.disconnect() }
   }, [quieto])
   return (
     <figure className={`${className} rv`}>
-      <video ref={ref} src={inicio ? `${src}#t=${inicio}` : src} muted loop={!inicio} playsInline preload={quieto ? 'metadata' : 'none'} controls={quieto || controles} aria-label={label}
+      <video ref={ref} src={inicio ? `${src}#t=${inicio}` : src} poster={poster} muted loop={!inicio} playsInline preload={quieto ? 'metadata' : 'none'} controls={quieto || controles} aria-label={label}
         onEnded={inicio ? (e) => { e.currentTarget.currentTime = inicio; e.currentTarget.play().catch(() => {}) } : undefined} />
     </figure>
   )

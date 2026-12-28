@@ -39,7 +39,7 @@ export default function Nosotros() {
         <div className="wrap">
           <SecHead center eyebrow="En terreno" titulo="Nuestras obras" resalte="desde el aire"
             texto="Así trabajamos cada proyecto: paneles SIP fabricados y montados por nuestro equipo." />
-          <VideoAuto className="nv-video" controles inicio={3} src="/video/nosotros.mp4" label="Video del equipo de Valle Construcciones trabajando en obra" />
+          <VideoAuto className="nv-video" controles src="/video/nosotros.mp4" poster="/video/nosotros-poster.jpg" label="Video del equipo de Valle Construcciones trabajando en obra" />
         </div>
       </section>
       <CtaBand />
